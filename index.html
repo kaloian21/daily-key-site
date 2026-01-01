@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Key</title>
+  <style>
+    body {
+      background:#0f0f0f;
+      color:white;
+      font-family:Arial;
+      text-align:center;
+      padding-top:80px;
+    }
+    .box {
+      background:#1c1c1c;
+      padding:25px;
+      display:inline-block;
+      border-radius:12px;
+      box-shadow:0 0 15px #000;
+    }
+    .key {
+      font-size:32px;
+      letter-spacing:4px;
+      margin:15px 0;
+    }
+    button {
+      padding:10px 25px;
+      font-size:16px;
+      cursor:pointer;
+      border:none;
+      border-radius:6px;
+      background:#4caf50;
+      color:white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Your Daily Key</h2>
+  <div class="key" id="key">Loading...</div>
+  <button onclick="copyKey()">Copy</button>
+</div>
+
+<script>
+const SECRET = "A7dF9kL2pX8qZ4rM1tW";
+
+function generateKey() {
+  const date = new Date().toISOString().slice(0,10);
+  let raw = SECRET + date;
+  let hash = 0;
+
+  for (let i = 0; i < raw.length; i++) {
+    hash = (hash << 5) - hash + raw.charCodeAt(i);
+    hash |= 0;
+  }
+
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let key = "";
+
+  for (let i = 0; i < 6; i++) {
+    key += chars[Math.abs(hash + i * 7) % chars.length];
+  }
+
+  return "VX-" + key;
+}
+
+const dailyKey = generateKey();
+document.getElementById("key").innerText = dailyKey;
+
+function copyKey() {
+  navigator.clipboard.writeText(dailyKey);
+  alert("Key copied!");
+}
+</script>
+
+</body>
+</html>
